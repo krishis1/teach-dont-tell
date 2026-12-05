@@ -1,0 +1,27 @@
+{
+  "name": "teach-dont-tell",
+  "version": "1.0.0",
+  "description": "Teach, Don't Tell: an AI Socratic Binary Search tutor web app",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "jest --runInBand"
+  },
+  "keywords": [
+    "binary-search",
+    "tutor",
+    "socratic",
+    "gemini",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}
