@@ -12,8 +12,8 @@ Given the sorted array `[3, 8, 12, 17, 23, 31, 38, 42, 56]` and target `31`, the
 
 ## Tech Stack
 
-- **Backend:** Node.js + Express (`src/server.js`, exported via `api/index.js` for Vercel serverless functions)
-- **Hosting / Routing:** Vercel-compatible (`vercel.json` serves `public/` statically and routes `/api/*` to `api/index.js`)
+- **Backend:** Node.js + Express (`src/app.js` exports the Express app for Vercel; `src/server.js` runs `app.listen` locally)
+- **Hosting / Routing:** Vercel-compatible (`vercel.json` serves `public/` statically and routes all other requests to `src/app.js`)
 - **AI Provider:** Google Gemini API (`gemini-2.5-flash`, free tier) via server-side `fetch` with strict JSON `responseSchema` (`src/llm/geminiClient.js`)
 - **State / Serverless Persistence:** HMAC-SHA256 signed stateless run tokens (`src/domain/token.js`)
 - **Frontend:** Vanilla HTML, CSS, and JavaScript (`public/`) — responsive, high-contrast, WCAG-conscious UI (`aria-live`, keyboard shortcuts, visible focus rings)

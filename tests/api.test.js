@@ -1,5 +1,5 @@
 const request = require('supertest');
-const { createApp } = require('../src/server');
+const defaultApp = require('../src/app');
 
 describe('Express API & Signed Session Token Flow', () => {
   test('Reset works, full run completes, and 4th turn or tampered token is rejected', async () => {
@@ -22,7 +22,7 @@ describe('Express API & Signed Session Token Flow', () => {
         )
     };
 
-    const app = createApp({ llmClient: mockLlm });
+    const app = defaultApp.createApp({ llmClient: mockLlm });
 
     const newRun = await request(app).post('/api/run/new').expect(200);
     expect(newRun.body.token).toBeTruthy();
@@ -73,7 +73,7 @@ describe('Express API & Signed Session Token Flow', () => {
     const failingLlm = {
       evaluateTurn: jest.fn().mockRejectedValue(new Error('Network error'))
     };
-    const app = createApp({ llmClient: failingLlm });
+    const app = defaultApp.createApp({ llmClient: failingLlm });
 
     const newRun = await request(app).post('/api/run/new').expect(200);
     const turn1 = await request(app)
@@ -86,13 +86,13 @@ describe('Express API & Signed Session Token Flow', () => {
     expect(turn1.body.mode).toBe('HINT_1');
   });
 
-  test('Vercel api/index.js exports Express app and works statelessly across cold instances', async () => {
+  test('src/app.js exports Express app directly for Vercel and works statelessly across cold instances', async () => {
     const prevVercel = process.env.VERCEL;
     process.env.VERCEL = '1';
     let vercelApp;
     try {
       jest.isolateModules(() => {
-        vercelApp = require('../api/index');
+        vercelApp = require('../src/app');
       });
     } finally {
       if (prevVercel === undefined) {
@@ -113,7 +113,7 @@ describe('Express API & Signed Session Token Flow', () => {
     // Verify a fresh module instance (simulating a different serverless instance) validates the token
     let secondInstanceApp;
     jest.isolateModules(() => {
-      secondInstanceApp = require('../api/index');
+      secondInstanceApp = require('../src/app');
     });
 
     const turn1 = await request(secondInstanceApp)
