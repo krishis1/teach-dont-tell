@@ -1,9 +1,21 @@
 const crypto = require('crypto');
 
-const EPHEMERAL_SECRET = crypto.randomBytes(32).toString('hex');
+const DEV_FALLBACK_SECRET = crypto
+  .createHash('sha256')
+  .update('teach-dont-tell-stateless-fallback-secret-v1')
+  .digest('hex');
 
 function getSecret() {
-  return process.env.SESSION_SECRET || process.env.GEMINI_API_KEY || EPHEMERAL_SECRET;
+  if (process.env.SESSION_SECRET) {
+    return process.env.SESSION_SECRET;
+  }
+  if (process.env.GEMINI_API_KEY) {
+    return crypto
+      .createHmac('sha256', 'teach-dont-tell-token-key')
+      .update(process.env.GEMINI_API_KEY)
+      .digest('hex');
+  }
+  return DEV_FALLBACK_SECRET;
 }
 
 function createInitialState() {

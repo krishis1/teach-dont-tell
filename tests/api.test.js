@@ -85,4 +85,44 @@ describe('Express API & Signed Session Token Flow', () => {
     expect(turn1.body.classification).toBe('partial');
     expect(turn1.body.mode).toBe('HINT_1');
   });
+
+  test('Vercel api/index.js exports Express app and works statelessly across cold instances', async () => {
+    const prevVercel = process.env.VERCEL;
+    process.env.VERCEL = '1';
+    let vercelApp;
+    try {
+      jest.isolateModules(() => {
+        vercelApp = require('../api/index');
+      });
+    } finally {
+      if (prevVercel === undefined) {
+        delete process.env.VERCEL;
+      } else {
+        process.env.VERCEL = prevVercel;
+      }
+    }
+
+    expect(typeof vercelApp).toBe('function');
+
+    const health = await request(vercelApp).get('/api/health').expect(200);
+    expect(health.body.ok).toBe(true);
+
+    const newRun = await request(vercelApp).post('/api/run/new').expect(200);
+    expect(newRun.body.token).toBeTruthy();
+
+    // Verify a fresh module instance (simulating a different serverless instance) validates the token
+    let secondInstanceApp;
+    jest.isolateModules(() => {
+      secondInstanceApp = require('../api/index');
+    });
+
+    const turn1 = await request(secondInstanceApp)
+      .post('/api/turn')
+      .send({ token: newRun.body.token, message: 'checks one by one' })
+      .expect(200);
+
+    expect(turn1.body.state.turnCount).toBe(1);
+    expect(turn1.body.state.hintCount).toBe(1);
+    expect(turn1.body.mode).toBe('HINT_1');
+  });
 });

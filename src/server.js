@@ -1,4 +1,6 @@
-require('dotenv').config();
+if (!process.env.VERCEL) {
+  require('dotenv').config();
+}
 
 const path = require('path');
 const express = require('express');
@@ -26,7 +28,9 @@ function createApp({ llmClient } = {}) {
   const activeLlmClient = llmClient !== undefined ? llmClient : createGeminiClient();
 
   app.use(express.json({ limit: '32kb' }));
-  app.use(express.static(path.join(__dirname, '..', 'public')));
+  if (!process.env.VERCEL) {
+    app.use(express.static(path.join(__dirname, '..', 'public')));
+  }
 
   app.get('/api/health', (_req, res) => {
     res.json({
@@ -84,10 +88,15 @@ function createApp({ llmClient } = {}) {
     }
   });
 
+  app.use((err, _req, res, _next) => {
+    const statusCode = err.statusCode || err.status || 500;
+    res.status(statusCode).json({ error: err.message || 'Server error' });
+  });
+
   return app;
 }
 
-if (require.main === module) {
+if (require.main === module && !process.env.VERCEL) {
   const port = Number(process.env.PORT) || 3000;
   const app = createApp();
   app.listen(port, () => {
