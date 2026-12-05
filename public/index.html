@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teach, Don't Tell — Binary Search AI Tutor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#learner-input">Skip to explanation input</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <p class="eyebrow">Socratic Computer Science Tutor</p>
+          <h1>Teach, Don't Tell</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="header-reset-btn" class="btn btn-secondary">
+            Start New Run
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-layout">
+      <div
+        id="fallback-banner"
+        class="fallback-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <strong>AI unavailable – rule-based fallback</strong>
+        <span>Gemini could not be reached or returned an invalid response; evaluating with local rules.</span>
+      </div>
+
+      <section class="card problem-card" aria-labelledby="problem-heading">
+        <div class="problem-header">
+          <div>
+            <h2 id="problem-heading">Practice Problem: Binary Search Trace</h2>
+            <p class="problem-subtitle">
+              Target: <strong class="target-pill">31</strong>
+            </p>
+          </div>
+          <div class="status-counters" aria-label="Run progress">
+            <div class="counter-pill">
+              <span class="counter-label">Turns</span>
+              <strong id="turn-counter" class="counter-value">0/3</strong>
+            </div>
+            <div class="counter-pill">
+              <span class="counter-label">Hints used</span>
+              <strong id="hint-counter" class="counter-value">0/2</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="array-strip" role="region" aria-label="Sorted array with indices 0 through 8">
+          <div class="array-cell"><span class="idx">0</span><span class="val">3</span></div>
+          <div class="array-cell"><span class="idx">1</span><span class="val">8</span></div>
+          <div class="array-cell"><span class="idx">2</span><span class="val">12</span></div>
+          <div class="array-cell"><span class="idx">3</span><span class="val">17</span></div>
+          <div class="array-cell"><span class="idx">4</span><span class="val">23</span></div>
+          <div class="array-cell"><span class="idx">5</span><span class="val">31</span></div>
+          <div class="array-cell"><span class="idx">6</span><span class="val">38</span></div>
+          <div class="array-cell"><span class="idx">7</span><span class="val">42</span></div>
+          <div class="array-cell"><span class="idx">8</span><span class="val">56</span></div>
+        </div>
+
+        <div class="task-checklist">
+          <p class="task-title">Explain how Binary Search locates <strong>31</strong>. Be sure to include:</p>
+          <ul>
+            <li>Initial <code>low</code> and <code>high</code> indices</li>
+            <li>Each iteration's <code>mid</code> index and value</li>
+            <li>How <code>low</code> or <code>high</code> updates after each comparison</li>
+            <li>The final index and total number of <code>mid</code>s inspected</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card chat-card" aria-labelledby="chat-heading">
+        <div class="chat-header">
+          <h2 id="chat-heading">Tutoring Session</h2>
+          <span id="run-status-badge" class="status-badge status-active">Active Run</span>
+        </div>
+
+        <div
+          id="chat-log"
+          class="chat-log"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions text"
+          aria-label="Conversation between learner and tutor"
+        >
+          <article class="message message-tutor">
+            <div class="message-meta">
+              <span class="sender">Tutor</span>
+              <span class="mode-tag">Prompt</span>
+            </div>
+            <p>
+              Walk me through how Binary Search finds <strong>31</strong> in the sorted array above.
+              You have up to <strong>3 turns</strong> and at most <strong>2 hints</strong>.
+            </p>
+          </article>
+        </div>
+
+        <section
+          id="summary-card"
+          class="summary-card"
+          aria-labelledby="summary-heading"
+          aria-live="polite"
+          hidden
+        >
+          <div class="summary-top">
+            <div>
+              <p class="summary-eyebrow">Run Summary</p>
+              <h3 id="summary-heading">Understanding: <span id="summary-label"></span></h3>
+            </div>
+            <button type="button" id="summary-reset-btn" class="btn btn-primary">
+              Start New Run
+            </button>
+          </div>
+          <p id="summary-reason" class="summary-reason"></p>
+          <p id="summary-next-step" class="summary-next-step"></p>
+        </section>
+
+        <form id="turn-form" class="composer" novalidate>
+          <label for="learner-input" class="composer-label">
+            Your Binary Search explanation
+          </label>
+          <textarea
+            id="learner-input"
+            name="message"
+            rows="4"
+            placeholder="Example: Start with low = 0, high = 8. First mid is ..."
+            aria-describedby="composer-help error-banner"
+          ></textarea>
+          <p id="composer-help" class="composer-help">
+            Every submission counts as 1 turn (max 3). Tip: press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> or <kbd>Cmd</kbd>+<kbd>Enter</kbd> to submit.
+          </p>
+
+          <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+          <div class="composer-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              Submit
+            </button>
+            <button type="button" id="show-solution-btn" class="btn btn-outline">
+              Show Solution
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
